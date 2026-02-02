@@ -13,6 +13,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   // Ini adalah "Wadah" untuk menyimpan daftar habit secara sementara
+  // 📝 Review: Penggunaan List untuk menampung state sudah benar. 
+  // Untuk aplikasi besar, nantinya kamu bisa eksplor State Management seperti Provider atau Bloc! 🏗️
   List<Habit> daftarHabit = [];
 
   bool sudahMemenuhiTarget(Habit habit) {
@@ -23,6 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       daftarHabit.removeAt(index);
     });
+    // 🌟 Mantap! Integrasi dengan StorageService membuat aplikasi ini terasa "nyata".
     StorageService.saveHabits(daftarHabit);
   }
   void loadHabit() async {
